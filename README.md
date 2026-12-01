@@ -1,828 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prof. Bipin Singh Koranga | Neutrino Physicist</title>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #faf8f4;
-      --surface: #f2ede4;
-      --ink: #1a1714;
-      --ink-soft: #4a4540;
-      --ink-muted: #8a8078;
-      --accent: #8b1a1a;
-      --accent-warm: #c0703a;
-      --accent-light: #e8d5c0;
-      --border: #d8cfc0;
-      --mono: 'DM Mono', monospace;
-      --serif: 'EB Garamond', serif;
-      --display: 'Cormorant Garamond', serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.75;
-      min-height: 100vh;
-    }
-
-    .page {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 2rem 6rem;
-    }
-
-    header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2.5rem;
-      align-items: start;
-      padding: 4rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-text h1 {
-      font-family: var(--display);
-      font-size: 2.9rem;
-      font-weight: 300;
-      letter-spacing: 0.01em;
-      line-height: 1.15;
-    }
-
-    .header-text .title-line {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-top: 0.6rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .header-text .institution {
-      font-size: 1rem;
-      color: var(--ink-soft);
-      font-style: italic;
-    }
-
-    .header-photo img {
-      width: 165px;
-      height: 165px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-
-    .photo-placeholder {
-      width: 165px;
-      height: 165px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-muted);
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-align: center;
-      padding: 1rem;
-    }
-
-    nav {
-      display: flex;
-      gap: 0;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      text-decoration: none;
-      padding: 0.3rem 1.1rem 0.3rem 0;
-      transition: color 0.2s;
-    }
-
-    nav a:not(:last-child)::after {
-      content: '/';
-      margin-left: 1.1rem;
-      color: var(--border);
-    }
-
-    nav a:hover { color: var(--accent); }
-
-    .opportunity-banner {
-      margin: 2.2rem 0;
-      background: var(--surface);
-      border-left: 3px solid var(--accent);
-      padding: 1.2rem 1.5rem;
-      border-radius: 0 4px 4px 0;
-    }
-
-    .opportunity-banner p {
-      font-size: 0.96rem;
-      color: var(--ink-soft);
-      line-height: 1.7;
-    }
-
-    .opportunity-banner strong { color: var(--accent); }
-
-    .opportunity-banner .email-link {
-      display: inline-block;
-      margin-top: 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent-warm);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-    }
-
-    .opportunity-banner .email-link:hover { text-decoration: underline; }
-
-    section {
-      margin-top: 3rem;
-      padding-top: 3rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 1.4rem;
-    }
-
-    h2 {
-      font-family: var(--display);
-      font-size: 1.95rem;
-      font-weight: 300;
-      color: var(--ink);
-      margin-bottom: 1.4rem;
-      line-height: 1.2;
-    }
-
-    .edu-block {
-      padding: 1.2rem 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .edu-block:last-child { border-bottom: none; }
-
-    .edu-degree { font-weight: 600; font-size: 1rem; }
-
-    .edu-inst {
-      font-style: italic;
-      color: var(--ink-soft);
-      margin-top: 0.1rem;
-    }
-
-    .edu-meta {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      margin-top: 0.3rem;
-    }
-
-    .edu-thesis {
-      margin-top: 0.5rem;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      font-style: italic;
-    }
-
-    .interests-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 0.7rem;
-      margin-top: 0.5rem;
-    }
-
-    .interest-tag {
-      font-size: 0.83rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-      padding: 0.3rem 0.75rem;
-      border-radius: 2px;
-    }
-
-    .pub-count {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent-warm);
-      letter-spacing: 0.08em;
-      margin-bottom: 1.2rem;
-    }
-
-    .pub-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .pub-list li {
-      padding-left: 1.2rem;
-      position: relative;
-      font-size: 0.95rem;
-    }
-
-    .pub-list li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    .pub-list a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--accent-light);
-      text-underline-offset: 3px;
-      transition: color 0.2s;
-    }
-
-    .pub-list a:hover { color: var(--accent); }
-
-    .profiles-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 0.5rem;
-    }
-
-    .profile-link {
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.9rem;
-      border-radius: 2px;
-      transition: all 0.2s;
-    }
-
-    .profile-link:hover {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-    }
-
-    .timeline { display: flex; flex-direction: column; gap: 0; }
-
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 1.2rem;
-      padding: 0.8rem 0;
-      border-bottom: 1px dashed var(--border);
-      align-items: start;
-    }
-
-    .timeline-item:last-child { border-bottom: none; }
-
-    .timeline-year {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      padding-top: 0.15rem;
-    }
-
-    .timeline-role { font-size: 0.94rem; line-height: 1.5; }
-
-    .timeline-place {
-      font-style: italic;
-      color: var(--ink-soft);
-      font-size: 0.88rem;
-    }
-
-    .award-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .award-list li {
-      padding: 0.9rem 1.1rem;
-      background: var(--surface);
-      border-radius: 3px;
-      border-left: 2px solid var(--accent-warm);
-      font-size: 0.92rem;
-    }
-
-    .award-year {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-      display: block;
-      margin-top: 0.2rem;
-    }
-
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    .book-card {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 1rem 1.1rem;
-      border-radius: 3px;
-      font-size: 0.88rem;
-      transition: border-color 0.2s;
-    }
-
-    .book-card:hover { border-color: var(--accent); }
-
-    .book-card a {
-      color: var(--ink);
-      text-decoration: none;
-      font-style: italic;
-      font-weight: 500;
-    }
-
-    .book-card a:hover { color: var(--accent); }
-
-    .visit-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .visit-list li {
-      font-size: 0.93rem;
-      padding-left: 1.2rem;
-      position: relative;
-      color: var(--ink-soft);
-    }
-
-    .visit-list li::before {
-      content: '◆';
-      position: absolute;
-      left: 0;
-      font-size: 0.4rem;
-      color: var(--accent-warm);
-      top: 0.55rem;
-    }
-
-    .students-intro {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      margin-bottom: 2rem;
-      font-style: italic;
-    }
-
-    .student-card {
-      margin-bottom: 1.8rem;
-      padding: 1.4rem 1.6rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .student-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 100%;
-      background: var(--accent);
-    }
-
-    .student-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .student-name {
-      font-family: var(--display);
-      font-size: 1.25rem;
-      font-weight: 400;
-    }
-
-    .student-badge {
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      background: var(--accent-light);
-      padding: 0.2rem 0.6rem;
-      border-radius: 2px;
-    }
-
-    .student-works {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .student-works li {
-      font-size: 0.88rem;
-      padding-left: 1rem;
-      position: relative;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-
-    .student-works li::before {
-      content: '↳';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    .student-works a {
-      color: var(--ink-soft);
-      text-decoration: underline;
-      text-decoration-color: var(--border);
-      text-underline-offset: 2px;
-      transition: color 0.2s;
-    }
-
-    .student-works a:hover { color: var(--accent); }
-
-    .work-type-badge {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.1rem 0.4rem;
-      border-radius: 2px;
-      margin-left: 0.4rem;
-      vertical-align: middle;
-    }
-
-    footer {
-      margin-top: 5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 620px) {
-      header { grid-template-columns: 1fr; }
-      .header-photo { display: none; }
-      .timeline-item { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMC Neutrino Physics Group | Kirori Mal College, University of Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --bg2:#0c1220; --card:#101a2e; --line:#1e2d4a;
+  --ink:#e6edf7; --soft:#a3b3cc; --mute:#6b7f9e;
+  --cyan:#3de0ff; --violet:#9b7bff; --amber:#ffb454;
+  --mono:'JetBrains Mono',monospace; --sans:'Space Grotesk',sans-serif; --serif:'Fraunces',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7; font-size:16px;
+  background-image:
+    radial-gradient(circle at 15% 0%,rgba(61,224,255,.12),transparent 40%),
+    radial-gradient(circle at 90% 20%,rgba(155,123,255,.12),transparent 40%),
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px;
+  background-attachment:fixed;
+}
+a{color:inherit}
+.page{max-width:980px;margin:0 auto;padding:0 1.5rem 5rem}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;flex-wrap:wrap;gap:1rem}
+.logos{display:flex;align-items:center;gap:1rem}
+.logos img{height:58px;width:auto;filter:drop-shadow(0 0 10px rgba(61,224,255,.25))}
+.logos .sep{width:1px;height:40px;background:var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+nav a{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:.2s}
+nav a:hover{color:var(--cyan)}
+
+/* hero */
+.hero{padding:4rem 0 3rem;border-bottom:1px solid var(--line)}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.tag::before{content:'> ';color:var(--amber)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;line-height:1.05;margin:1rem 0;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;color:var(--soft);font-family:var(--serif);font-size:1.15rem;font-weight:300}
+.equation{margin-top:1.8rem;display:inline-block;font-family:var(--mono);font-size:.85rem;color:var(--amber);border:1px dashed var(--line);padding:.6rem 1rem;border-radius:6px;background:rgba(255,180,84,.04)}
+.stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem}
+.stat b{display:block;font-size:1.8rem;color:var(--cyan);font-weight:500}
+.stat small{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* sections */
+section{margin-top:3.5rem}
+.label{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.label::before{content:'// ';color:var(--violet)}
+h2{font-size:1.9rem;font-weight:500;margin:.3rem 0 1.4rem;letter-spacing:-.01em}
+p.lead{color:var(--soft);max-width:720px}
+
+/* banner */
+.join{margin-top:2rem;padding:1.2rem 1.5rem;border:1px solid var(--line);border-left:3px solid var(--cyan);background:var(--card);border-radius:0 8px 8px 0;color:var(--soft);font-size:.95rem}
+.join strong{color:var(--cyan)}
+.join a{display:inline-block;margin-top:.5rem;font-family:var(--mono);font-size:.78rem;color:var(--amber);text-decoration:none}
+.join a:hover{text-decoration:underline}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr;gap:1rem}
+.story-item{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line)}
+.story-item:last-child{border:none}
+.story-item .when{font-family:var(--mono);font-size:.72rem;color:var(--violet);padding-top:.2rem}
+.story-item p{color:var(--soft);font-size:.95rem}
+.story-item p b{color:var(--ink);font-weight:500}
+
+/* interests */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;transition:.25s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:0;transition:.25s}
+.card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card .ico{font-family:var(--mono);color:var(--amber);font-size:1.1rem;margin-bottom:.4rem}
+.card h3{font-size:1.02rem;font-weight:500;margin-bottom:.3rem}
+.card p{font-size:.88rem;color:var(--soft);line-height:1.55}
+
+/* publications */
+.pubs{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.pubs li{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:.9rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:8px;transition:.2s}
+.pubs li:hover{border-color:var(--violet)}
+.pubs .d{font-family:var(--mono);font-size:.68rem;color:var(--mute);padding-top:.25rem}
+.pubs a.t{color:var(--ink);text-decoration:none;font-weight:500;font-size:.96rem}
+.pubs a.t:hover{color:var(--cyan)}
+.pubs .m{display:block;margin-top:.25rem;font-size:.8rem;color:var(--soft)}
+.pubs .m a{font-family:var(--mono);font-size:.7rem;color:var(--amber);text-decoration:none;margin-left:.4rem}
+.pubs .m a:hover{text-decoration:underline}
+.profiles{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.profiles a{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--soft);border:1px solid var(--line);padding:.45rem .9rem;border-radius:4px;transition:.2s}
+.profiles a:hover{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+
+/* people */
+.lead-card{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.lead-card img{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.lead-card h3{font-size:1.3rem;font-weight:500}
+.lead-card .role{font-family:var(--mono);font-size:.7rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+.lead-card p{color:var(--soft);font-size:.9rem;margin-top:.4rem}
+h3.sub{font-family:var(--mono);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin:2.2rem 0 1rem}
+.student{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:6px;padding:1.1rem 1.3rem;margin-bottom:.9rem}
+.student.founder{border-left-color:var(--amber);background:linear-gradient(135deg,rgba(255,180,84,.07),var(--card))}
+.student .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline;margin-bottom:.6rem}
+.student .nm{font-size:1.1rem;font-weight:500}
+.badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:rgba(61,224,255,.08);border:1px solid rgba(61,224,255,.25);padding:.2rem .55rem;border-radius:3px}
+.badge.gold{color:var(--amber);background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35)}
+.student ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.student li{font-size:.86rem;color:var(--soft);padding-left:1.1rem;position:relative;line-height:1.5}
+.student li::before{content:'↳';position:absolute;left:0;color:var(--violet)}
+.student li a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.student li a:hover{color:var(--cyan)}
+.wt{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:.05rem .35rem;border-radius:2px;margin-left:.4rem}
+
+footer{margin-top:5rem;padding-top:2rem;border-top:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);line-height:2}
+
+@media(max-width:640px){
+  .story-item,.pubs li{grid-template-columns:1fr;gap:.2rem}
+  .lead-card{grid-template-columns:1fr}
+  .logos img{height:46px}
+}
+</style>
 </head>
 <body>
 <div class="page">
 
-  <header>
-    <div class="header-text">
-      <div class="title-line">Neutrino Physicist · Professor of Physics</div>
-      <h1>Bipin Singh<br>Koranga</h1>
-      <div class="institution">Kirori Mal College, University of Delhi</div>
+  <div class="topbar">
+    <div class="logos">
+      <img src="assets/img/du.png" alt="University of Delhi">
+      <div class="sep"></div>
+      <img src="assets/img/kmc.png" alt="Kirori Mal College">
     </div>
-    <img src="assets/img/Bipin_pfp.jpeg"
-     alt="Prof. Bipin Singh Koranga">
-  </header>
-
-  <nav>
-    <a href="#education">Education</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#experience">Experience</a>
-    <a href="#books">Books</a>
-    <a href="#students">Students</a>
-    <a href="mailto:bskoranga@kmc.du.ac.in">Email</a>
-  </nav>
-
-  <div class="opportunity-banner">
-    <p>I welcome motivated students interested in research and seeking internships in <strong>High Energy Physics</strong> or <strong>Neutrino Physics</strong> within our Neutrino Physics Group at Kirori Mal College. Students with strong curiosity and commitment to theoretical or phenomenological work are encouraged to get in touch.</p>
-    <a href="mailto:bskoranga@kmc.du.ac.in" class="email-link">📧 bskoranga@kmc.du.ac.in</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#story">Our Story</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#people">People</a>
+      <a href="mailto:bskoranga@kmc.du.ac.in">Contact</a>
+    </nav>
   </div>
 
-  <section id="education">
-    <div class="section-label">Academic Background</div>
-    <h2>Education</h2>
-    <div class="edu-block">
-      <div class="edu-degree">Ph.D. in Physics</div>
-      <div class="edu-inst">Indian Institute of Technology (IIT) Bombay</div>
-      <div class="edu-meta">Completed 2007 · CGPA 8.8 / 10 · Supervisor: S. Uma Sankar</div>
-      <div class="edu-thesis">Thesis: Studies in Neutrino Masses and Mixings</div>
+  <div class="hero" id="about">
+    <div class="tag">Kirori Mal College · University of Delhi</div>
+    <h1>KMC <span>Neutrino Physics</span> Group</h1>
+    <p>An undergraduate-driven research group studying how neutrinos oscillate, entangle and travel through the Earth, and what they can tell us about physics beyond the Standard Model.</p>
+    <div class="equation">P(ν<sub>α</sub>→ν<sub>β</sub>) = |Σ<sub>i</sub> U<sub>αi</sub>* e<sup>−iE<sub>i</sub>t</sup> U<sub>βi</sub>|²</div>
+    <div class="stats">
+      <div class="stat"><b>2024</b><small>Founded</small></div>
+      <div class="stat"><b>9+</b><small>Recent preprints</small></div>
+      <div class="stat"><b>UG-led</b><small>Student-first research</small></div>
+    </div>
+  </div>
+
+  <div class="join">
+    <p>We welcome motivated students interested in <strong>High Energy Physics</strong> and <strong>Neutrino Physics</strong>. Curiosity and commitment to theoretical or phenomenological work matter most.</p>
+    <a href="mailto:bskoranga@kmc.du.ac.in">→ bskoranga@kmc.du.ac.in</a>
+  </div>
+
+  <section id="story">
+    <div class="label">Origins</div>
+    <h2>How It Started</h2>
+    <p class="lead">The group began with one undergraduate and a simple question: can a college student do real neutrino research? Under the supervision of Prof. Bipin Singh Koranga, the answer became a research culture.</p>
+    <div class="story" style="margin-top:1.2rem">
+      <div class="story-item"><div class="when">Founding</div><p><b>Baktiar Wasir Farooq</b> joined Prof. Koranga's lab as an undergraduate research assistant and became the founding member of the KMC Neutrino Physics Group.</p></div>
+      <div class="story-item"><div class="when">First papers</div><p>Early work on <b>entanglement in neutrino oscillations</b> led to the group's first peer-reviewed publications in <i>International Journal of Quantum Information</i> and <i>Nuclear Physics B</i>.</p></div>
+      <div class="story-item"><div class="when">Growth</div><p>Seeing students publish drew in more: dissertation students, interns and collaborators. Topics widened to <b>wave-packet oscillations, quantum Fisher information, sterile neutrinos and Earth-matter effects</b>.</p></div>
+      <div class="story-item"><div class="when">Today</div><p>The group now produces regular preprints on CPT violation, quantum information and neutrino tomography, with students taking on authorship and collaboration with groups abroad.</p></div>
     </div>
   </section>
 
   <section id="research">
-    <div class="section-label">Focus Areas</div>
+    <div class="label">Focus Areas</div>
     <h2>Research Interests</h2>
-    <div class="interests-cloud">
-      <span class="interest-tag">Neutrino Physics</span>
-      <span class="interest-tag">Nuclear Physics</span>
-      <span class="interest-tag">Cosmology</span>
-      <span class="interest-tag">CP Violation in Neutrino Oscillations</span>
-      <span class="interest-tag">Quantum Field Theory</span>
-      <span class="interest-tag">High Energy Particle Physics</span>
-      <span class="interest-tag">Mathematical Physics</span>
-      <span class="interest-tag">Dark Matter Studies</span>
-      <span class="interest-tag">Relativity & Astroparticle Physics</span>
-      <span class="interest-tag">Quantum Information Theory</span>
+    <div class="grid">
+      <div class="card"><div class="ico">ν↔ν</div><h3>Neutrino Oscillations</h3><p>Three-flavor and sterile (3+1) frameworks, CP phase dependence, wave-packet treatments and long-baseline predictions for DUNE.</p></div>
+      <div class="card"><div class="ico">|ψ⟩</div><h3>Quantum Information</h3><p>Flavor entanglement, tripartite correlations and quantum Fisher information as probes of new physics.</p></div>
+      <div class="card"><div class="ico">CPT</div><h3>CPT & Lorentz Violation</h3><p>Entanglement witnesses and channel-resolved signatures of CPT violation from MeV to PeV energies.</p></div>
+      <div class="card"><div class="ico">ℓ<sub>P</sub></div><h3>Planck-Scale Physics</h3><p>Quantum-gravity-inspired decoherence and modified oscillation patterns in vacuum and matter.</p></div>
+      <div class="card"><div class="ico">⊕</div><h3>Earth Matter & Tomography</h3><p>Earth-density effects, inner-core matter potentials and neutrino tomography for geophysics.</p></div>
+      <div class="card"><div class="ico">DM</div><h3>Dark Matter & Cosmology</h3><p>Sterile neutrinos as cosmological fluids, dark matter probes and astroparticle connections.</p></div>
+      <div class="card"><div class="ico">⇝</div><h3>Neutrino Communication</h3><p>Flavor-modulated signalling, channel models and link budgets for through-Earth links.</p></div>
+      <div class="card"><div class="ico">UᵀU</div><h3>Unitarity & Mixing</h3><p>Testing three-flavor unitarity at extreme energy scales and mixing from perturbative approaches.</p></div>
     </div>
   </section>
 
   <section id="publications">
-    <div class="section-label">Scholarly Output</div>
-    <h2>Publications</h2>
-    <div class="pub-count">60+ research papers in international journals</div>
-    <ul class="pub-list">
-      <li><a href="https://journals.aps.org/prd/accepted/10.1103/8r1c-knd2" target="_blank">Earth-density effects in long baseline neutrino experiments</a></li>
-      <li><a href="https://doi.org/10.1016/j.physletb.2008.02.070" target="_blank">Deviation from bimaximality due to Planck scale effects</a></li>
-      <li><a href="http://fizika.hfd.hr/fizika_b/bv09/b18p219.pdf" target="_blank">Possible CPT violation from Planck scale effects</a></li>
-      <li><a href="https://doi.org/10.1016/j.nuclphysb.2026.117373" target="_blank">Modified entanglement patterns in two-flavor neutrinos from quantum-gravity interactions</a></li>
-      <li><a href="https://doi.org/10.1142/S021974992540009X" target="_blank">Two Flavour Neutrino Oscillation in Matter and Quantum Entanglement</a></li>
+    <div class="label">Latest Output</div>
+    <h2>Recent Publications</h2>
+    <ul class="pubs">
+      <li><span class="d">Nov 2026</span><div><a class="t" href="https://inspirehep.net/literature/3235625" target="_blank">Probing CPT Violation with High-Energy Neutrinos: Channel-Resolved Oscillations in Earth Matter from TeV to PeV</a><span class="m">A. Sharma, B. S. Koranga, V. K. Nautiyal<a href="https://arxiv.org/abs/2611.39418" target="_blank">arXiv:2611.39418</a></span></div></li>
+      <li><span class="d">Nov 2026</span><div><a class="t" href="https://inspirehep.net/literature/3231807" target="_blank">Flavor-Modulated Neutrino Communication: Channel Model, Modulation Schemes, and Link Budget for Through-Earth Links</a><span class="m">B. S. Koranga, B. Boro, I. Khan, V. K. Nautiyal<a href="https://arxiv.org/abs/2611.27456" target="_blank">arXiv:2611.27456</a></span></div></li>
+      <li><span class="d">Nov 2026</span><div><a class="t" href="https://inspirehep.net/literature/3230298" target="_blank">Flavor Entanglement as a CPT Violation Witness in Neutrino Oscillations</a><span class="m">B. S. Koranga, B. Boro, V. K. Nautiyal<a href="https://arxiv.org/abs/2611.22237" target="_blank">arXiv:2611.22237</a></span></div></li>
+      <li><span class="d">Nov 2026</span><div><a class="t" href="https://doi.org/10.1007/s10773-026-06525-9" target="_blank">Quantum Fisher Information as a Probe of Planck-Scale Coherence in Two-Flavor Neutrino Oscillations</a><span class="m">B. S. Koranga · Int. J. Theor. Phys. 65 (2026) 324</span></div></li>
+      <li><span class="d">Nov 2026</span><div><a class="t" href="https://inspirehep.net/literature/3223116" target="_blank">Earthquake Forecast via Neutrino Tomography at the DUNE Baseline</a><span class="m">B. S. Koranga, S. Vashisht, V. K. Nautiyal<a href="https://arxiv.org/abs/2611.06755" target="_blank">arXiv:2611.06755</a></span></div></li>
+      <li><span class="d">Oct 2026</span><div><a class="t" href="https://inspirehep.net/literature/3233786" target="_blank">Testing the Unitarity of Three-Flavor Neutrino Mixing above the GUT Scale</a><span class="m">B. S. Koranga, S. Vashisht<a href="https://arxiv.org/abs/2611.33180" target="_blank">arXiv:2611.33180</a></span></div></li>
+      <li><span class="d">Sep 2026</span><div><a class="t" href="https://inspirehep.net/literature/3206780" target="_blank">Earth-density effects in long-baseline neutrino experiments in a four-flavor (3+1) sterile-neutrino framework</a><span class="m">B. S. Koranga, A. Pant, P. Kumar, V. K. Nautiyal<a href="https://arxiv.org/abs/2609.27540" target="_blank">arXiv:2609.27540</a></span></div></li>
+      <li><span class="d">Sep 2026</span><div><a class="t" href="https://inspirehep.net/literature/3205182" target="_blank">Anomalous Matter Potentials in Earth's Inner Core: A Phenomenological Probe of Dark Matter and Light Sterile Neutrinos</a><span class="m">B. S. Koranga, V. K. Nautiyal<a href="https://arxiv.org/abs/2609.21408" target="_blank">arXiv:2609.21408</a></span></div></li>
+      <li><span class="d">Sep 2026</span><div><a class="t" href="https://inspirehep.net/literature/3200940" target="_blank">Planck-Scale Signatures in Vacuum Neutrino Oscillations</a><span class="m">B. S. Koranga, I. Khan<a href="https://arxiv.org/abs/2609.06203" target="_blank">arXiv:2609.06203</a></span></div></li>
+      <li><span class="d">2026</span><div><a class="t" href="https://doi.org/10.1016/j.nuclphysb.2026.117373" target="_blank">Modified entanglement patterns in two-flavor neutrinos from quantum-gravity interactions</a><span class="m">Nuclear Physics B</span></div></li>
+      <li><span class="d">2025</span><div><a class="t" href="https://doi.org/10.1142/S021974992540009X" target="_blank">Two Flavour Neutrino Oscillation in Matter and Quantum Entanglement</a><span class="m">Int. J. Quantum Information</span></div></li>
+      <li><span class="d">2025</span><div><a class="t" href="https://journals.aps.org/prd/accepted/10.1103/8r1c-knd2" target="_blank">Earth-density effects in long baseline neutrino experiments</a><span class="m">Physical Review D</span></div></li>
     </ul>
-
-    <div class="section-label" style="margin-top:2rem;">Research Profiles</div>
-    <div class="profiles-grid">
-      <a class="profile-link" href="https://www.researchgate.net/profile/Bipin-Singh-Koranga" target="_blank">ResearchGate</a>
-      <a class="profile-link" href="https://scholar.google.co.in/citations?user=Zw-OC8kAAAAJ" target="_blank">Google Scholar</a>
-      <a class="profile-link" href="https://www.linkedin.com/in/prof-dr-bipin-singh-koranga-22496157/" target="_blank">LinkedIn</a>
-      <a class="profile-link" href="https://inspirehep.net/authors/1039975?ui-citation-summary=true" target="_blank">Inspire-HEP</a>
+    <div class="profiles">
+      <a href="https://inspirehep.net/authors/1039975?ui-citation-summary=true" target="_blank">Inspire-HEP</a>
+      <a href="https://scholar.google.co.in/citations?user=Zw-OC8kAAAAJ" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Bipin-Singh-Koranga" target="_blank">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/prof-dr-bipin-singh-koranga-22496157/" target="_blank">LinkedIn</a>
     </div>
   </section>
 
-  <section id="experience">
-    <div class="section-label">Career</div>
-    <h2>Professional Experience</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-year">Nov 2022 — Present</div>
-        <div>
-          <div class="timeline-role">Professor, Department of Physics</div>
-          <div class="timeline-place">Kirori Mal College, University of Delhi</div>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2019 — 2022</div>
-        <div>
-          <div class="timeline-role">Associate Professor, Department of Physics</div>
-          <div class="timeline-place">Kirori Mal College, University of Delhi</div>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2007 — 2019</div>
-        <div>
-          <div class="timeline-role">Assistant Professor, Department of Physics</div>
-          <div class="timeline-place">Kirori Mal College, University of Delhi</div>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2006 — 2007</div>
-        <div>
-          <div class="timeline-role">Postdoctoral Fellow — INO Simulation</div>
-          <div class="timeline-place">TIFR and IIT Bombay</div>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2006</div>
-        <div>
-          <div class="timeline-role">Postdoctoral Research — Magnetized Iron Neutrino Detector</div>
-          <div class="timeline-place">Studies of Physics with MIND</div>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2001 — 2006</div>
-        <div>
-          <div class="timeline-role">Teaching and Research Assistant</div>
-          <div class="timeline-place">Department of Physics, IIT Bombay</div>
-        </div>
+  <section id="people">
+    <div class="label">Team</div>
+    <h2>Group Lead</h2>
+    <div class="lead-card">
+      <img src="assets/img/Bipin_pfp.jpeg" alt="Prof. Bipin Singh Koranga">
+      <div>
+        <div class="role">Group Lead · Professor of Physics</div>
+        <h3>Prof. Bipin Singh Koranga</h3>
+        <p>Ph.D., IIT Bombay (2007). Professor at Kirori Mal College since 2022, with 60+ papers on neutrino masses, mixing, CP violation and quantum-gravity effects.</p>
       </div>
     </div>
-  </section>
 
-  <section id="awards">
-    <div class="section-label">Honors</div>
-    <h2>Awards & Distinctions</h2>
-    <ul class="award-list">
-      <li>
-        <strong>Junior Merit Scholarship (Ekikrit Chhatravritti)</strong>
-        <span class="award-year">1989 – 1993 · Awarded during 9th–12th standard</span>
-      </li>
-      <li>
-        <strong>Graduation Merit Scholarship</strong>
-        <span class="award-year">1995 – 1998 · During B.Sc. and M.Sc.</span>
-      </li>
-      <li>
-        <strong>GATE Qualification</strong>
-        <span class="award-year">2000 and 2001 · All India graduate aptitude examination organized by the IITs</span>
-      </li>
-      <li>
-        <strong>GEST and NET Qualification</strong>
-        <span class="award-year">1999 – 2001</span>
-      </li>
-    </ul>
-  </section>
+    <h3 class="sub">Current Members</h3>
 
-  <section id="visits">
-    <div class="section-label">International</div>
-    <h2>Foreign Visits</h2>
-    <ul class="visit-list">
-      <li>Workshop Towards Neutrino Technologies — ICTP, Trieste, Italy <span style="font-family:var(--mono);font-size:0.7rem;color:var(--ink-muted)">(July 2009)</span></li>
-      <li>Workshop on Recent Developments in Astronuclear and Astroparticle Physics — ICTP, Trieste, Italy <span style="font-family:var(--mono);font-size:0.7rem;color:var(--ink-muted)">(November 2012)</span></li>
-      <li>Summer School on Particle Physics — ICTP Trieste, Italy <span style="font-family:var(--mono);font-size:0.7rem;color:var(--ink-muted)">(June 2004)</span></li>
-    </ul>
-  </section>
-
-  <section id="books">
-    <div class="section-label">Authored Works</div>
-    <h2>Books Written</h2>
-    <div class="books-grid">
-      <div class="book-card"><a href="https://www.flipkart.com/introduction-tensor-analysis/p/itm65543d7850873" target="_blank">An Introduction of Tensor Analysis</a></div>
-      <div class="book-card"><a href="https://www.amazon.in/Special-Functions-Their-Application-Koranga/dp/8770042764/" target="_blank">Special Functions and Its Application</a></div>
-      <div class="book-card"><a href="https://www.amazon.com/Introduction-Fluid-Dynamics-Ratindra-Gautam/dp/6205492520" target="_blank">An Introduction of Fluid Dynamics</a></div>
-      <div class="book-card"><a href="https://www.amazon.com/LAGRANGIAN-HAMILTONIAN-DYNAMICS-Bipin-Koranga/dp/6206844331" target="_blank">Lagrangian and Hamiltonian Dynamics</a></div>
-      <div class="book-card"><a href="https://www.amazon.in/Modern-Physics-Applications-Undergraduate-Postgraduate/dp/8195705456/" target="_blank">Modern Physics: Basic Concepts and Applications</a></div>
-    </div>
-  </section>
-
-  <section id="students">
-    <div class="section-label">Mentorship</div>
-    <h2>Current Research Students</h2>
-    <p class="students-intro">The following students are currently working under the supervision of Prof. Bipin Singh Koranga within the Neutrino Physics Group at KMC.</p>
-
-    <div class="student-card">
-  <div class="student-header">
-    <div class="student-name">Baktiar Wasir Farooq</div>
-    <span class="student-badge">4th Year (UG Research Assistant) · Kirori Mal College· UNISA Scholarship Recipient (Sole International Selection) · Accepted for M.Sc. in Physics · Università degli Studi di Salerno </span>
-  </div>
-  <ul class="student-works">
-    <li><a href="https://arxiv.org/abs/2609.02975" target="_blank">Probing Quantum Foundations in Long-Baseline Neutrino Oscillations: Wave Packet Approach from MINOS Data to DUNE Predictions</a></li>
-    <li><a href="https://inspirehep.net/literature/3115044" target="_blank">NeutrinoOsc3Flavor: CP Phase Dependence in Three-Flavor Neutrino Oscillations</a></li>
-    <li><a href="https://www.sciencedirect.com/science/article/pii/S0550321326000817" target="_blank">Modified Entanglement Patterns in Two-Flavor Neutrinos from Quantum Gravity Interactions</a> — <em>Nuclear Physics B</em></li>
-    <li><a href="https://doi.org/10.1142/S021974992540009X" target="_blank">Two-Flavor Neutrino Oscillations in Matter and Quantum Entanglement</a> — <em>Int. Journal of Quantum Information</em></li>
-    <li><a href="https://arxiv.org/abs/2604.01256" target="_blank">Quantum Fisher Information as a Probe of Sterile Neutrino New Physics: Geometric Advantage of KM3NeT over IceCube</a></li>
-  </ul>
-</div>
-
-<div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Ajay Rawat</div>
-        <span class="student-badge">4th Year - Dissertation · Kirori Mal College </span>
-      </div>
-      <ul class="student-works">
-        <li>Day Night Asymmetry in Neutrino Oscillations</li>
-      </ul>
-    </div>
-
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Anurag Sharma</div>
-        <span class="student-badge">4th Year - Dissertation · Kirori Mal College </span>
-      </div>
-      <ul class="student-works">
-        <li> Two vs Three Flavor Neutrino Oscillation analysis via Quantum Correlations</li>
-      </ul>
-    </div>
-
-<div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Aditya Pant</div>
-        <span class="student-badge">2nd Year (Internship) · Kirori Mal College </span>
-      </div>
-      <ul class="student-works">
-        <li>Day Night Asymmetry in Neutrino Oscillations</li>
-        <li>Matter-Induced CPT Violation and Earth-Density Stratification Effects in Long-Baseline Neutrino Oscillation Experiments</li>
-      </ul>
-    </div>
-
-  <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Ansh Prasad</div>
-        <span class="student-badge">3rd Year (Internship) · Kirori Mal College </span>
-      </div>
-      <ul class="student-works">
-        <li>Neutrino Physics and Gravitational Red-shift</li>
-      </ul>
-    </div>
-
-    
-
-
-
-
-<h2>Past Research Students</h2>
-    <p class="students-intro">The following students have worked under the supervision of Prof. Bipin Singh Koranga .</p>
-
-     <div class="student-card">
-  <div class="student-header">
-    <div class="student-name">Tia Pandit</div>
-    <span class="student-badge">4th Year (Graduated) · Kirori Mal College · Incoming Master's Student · Ludwig Maximilian University of Munich, Germany </span>
-  </div>
-  <ul class="student-works">
-    <li>Neutrino Oscillation Experiments: A Comprehensive Review of Theory, Observations and Future Directions <span class="work-type-badge">Dissertation</span></li>
-    <li><a href="https://journals.aps.org/prd/abstract/10.1103/8r1c-knd2" target="_blank">Earth-density effects in long baseline neutrino experiments</a> — <em>Physical Review D</em> (Published)</li>
-  </ul>
-</div>
-    
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Ansh Kumariya</div>
-        <span class="student-badge">4th Year (Graduated) · Kirori Mal College · Master's Student at IIT Jhodpur</span>
-      </div>
-      <ul class="student-works">
-        <li>Day-Night Effects in Solar Neutrino Oscillations: A Comprehensive Review <span class="work-type-badge">Dissertation</span></li>
-      </ul>
-    </div>
-
-
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Asta Yadav</div>
-        <span class="student-badge">4th Year (Graduated) · Kirori Mal College</span>
-      </div>
-      <ul class="student-works">
-        <li>Introduction to Quantum Cryptography and its Practical Applications <span class="work-type-badge">Dissertation</span></li>
-      </ul>
-    </div>
-
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Hrydia Harish Nambiar</div>
-        <span class="student-badge">4th Year (Graduated) · Kirori Mal College</span>
-      </div>
-      <ul class="student-works">
-        <li>Entanglement Aspects of Neutrino Oscillations: A Review <span class="work-type-badge">Dissertation</span></li>
-        <li><a href="https://arxiv.org/abs/2605.10972" target="_blank">Tripartite Entanglement as a Probe of Neutrino Mass Hierarchy, CP Violation, and Non-Standard Interactions</a></li>
-      </ul>
-    </div>
-
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Aritro Chatterjee</div>
-        <span class="student-badge">3rd Year (Graduated) · Kirori Mal College · Incoming M.Sc. KU Leuven</span>
-      </div>
-      <ul class="student-works">
+    <div class="student founder">
+      <div class="hd"><div class="nm">Baktiar Wasir Farooq</div><div><span class="badge gold">Founding Member</span> <span class="badge">4th Year · UG Research Assistant</span></div></div>
+      <ul>
+        <li>UNISA Scholarship Recipient (sole international selection), accepted for M.Sc. Physics at Università degli Studi di Salerno</li>
+        <li><a href="https://arxiv.org/abs/2609.02975" target="_blank">Probing Quantum Foundations in Long-Baseline Neutrino Oscillations: Wave Packet Approach from MINOS Data to DUNE Predictions</a></li>
+        <li><a href="https://inspirehep.net/literature/3115044" target="_blank">NeutrinoOsc3Flavor: CP Phase Dependence in Three-Flavor Neutrino Oscillations</a></li>
+        <li><a href="https://www.sciencedirect.com/science/article/pii/S0550321326000817" target="_blank">Modified Entanglement Patterns in Two-Flavor Neutrinos from Quantum Gravity Interactions</a> <span class="wt">Nucl. Phys. B</span></li>
+        <li><a href="https://doi.org/10.1142/S021974992540009X" target="_blank">Two-Flavor Neutrino Oscillations in Matter and Quantum Entanglement</a> <span class="wt">Int. J. Quantum Inf.</span></li>
         <li><a href="https://arxiv.org/abs/2604.01256" target="_blank">Quantum Fisher Information as a Probe of Sterile Neutrino New Physics: Geometric Advantage of KM3NeT over IceCube</a></li>
       </ul>
     </div>
 
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Poulastya Kar</div>
-        <span class="student-badge">3rd Year (Graduated)· Kirori Mal College</span>
-      </div>
-      <ul class="student-works">
-        <li><a href="https://arxiv.org/abs/2604.00062" target="_blank">Sterile Neutrinos as a Dynamical Cosmological Fluid: Implications for the Expansion History and Matter-Radiation Equality</a></li>
+    <div class="student">
+      <div class="hd"><div class="nm">Ajay Rawat</div><span class="badge">4th Year · Dissertation</span></div>
+      <ul><li>Day Night Asymmetry in Neutrino Oscillations</li></ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Anurag Sharma</div><span class="badge">4th Year · Dissertation</span></div>
+      <ul>
+        <li>Two vs Three Flavor Neutrino Oscillation analysis via Quantum Correlations</li>
+        <li><a href="https://arxiv.org/abs/2611.39418" target="_blank">Probing CPT Violation with High-Energy Neutrinos: Channel-Resolved Oscillations in Earth Matter from TeV to PeV</a></li>
       </ul>
     </div>
-
-    <div class="student-card">
-      <div class="student-header">
-        <div class="student-name">Abhishek Sharma</div>
-        <span class="student-badge">1st Year M.Sc. · IIT Bhubaneswar</span>
-      </div>
-      <ul class="student-works">
-        <li>Three-Flavor Neutrino Mixing by Perturbation Approach <span class="work-type-badge">Course Internship</span></li>
+    <div class="student">
+      <div class="hd"><div class="nm">Aditya Pant</div><span class="badge">2nd Year · Internship</span></div>
+      <ul>
+        <li>Day Night Asymmetry in Neutrino Oscillations</li>
+        <li>Matter-Induced CPT Violation and Earth-Density Stratification Effects in Long-Baseline Neutrino Oscillation Experiments</li>
+        <li><a href="https://arxiv.org/abs/2609.27540" target="_blank">Earth-density effects in long-baseline experiments in a four-flavor (3+1) sterile-neutrino framework</a></li>
       </ul>
     </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Ansh Prasad</div><span class="badge">3rd Year · Internship</span></div>
+      <ul><li>Neutrino Physics and Gravitational Red-shift</li></ul>
+    </div>
 
-    
+    <h3 class="sub">Alumni</h3>
+
+    <div class="student">
+      <div class="hd"><div class="nm">Tia Pandit</div><span class="badge">Graduated · Incoming Master's, LMU Munich</span></div>
+      <ul>
+        <li>Neutrino Oscillation Experiments: A Comprehensive Review of Theory, Observations and Future Directions <span class="wt">Dissertation</span></li>
+        <li><a href="https://journals.aps.org/prd/abstract/10.1103/8r1c-knd2" target="_blank">Earth-density effects in long baseline neutrino experiments</a> <span class="wt">Phys. Rev. D</span></li>
+      </ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Ansh Kumariya</div><span class="badge">Graduated · Master's, IIT Jodhpur</span></div>
+      <ul><li>Day-Night Effects in Solar Neutrino Oscillations: A Comprehensive Review <span class="wt">Dissertation</span></li></ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Asta Yadav</div><span class="badge">Graduated</span></div>
+      <ul><li>Introduction to Quantum Cryptography and its Practical Applications <span class="wt">Dissertation</span></li></ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Hrydia Harish Nambiar</div><span class="badge">Graduated</span></div>
+      <ul>
+        <li>Entanglement Aspects of Neutrino Oscillations: A Review <span class="wt">Dissertation</span></li>
+        <li><a href="https://arxiv.org/abs/2605.10972" target="_blank">Tripartite Entanglement as a Probe of Neutrino Mass Hierarchy, CP Violation, and Non-Standard Interactions</a></li>
+      </ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Aritro Chatterjee</div><span class="badge">Graduated · Incoming M.Sc., KU Leuven</span></div>
+      <ul><li><a href="https://arxiv.org/abs/2604.01256" target="_blank">Quantum Fisher Information as a Probe of Sterile Neutrino New Physics</a></li></ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Poulastya Kar</div><span class="badge">Graduated</span></div>
+      <ul><li><a href="https://arxiv.org/abs/2604.00062" target="_blank">Sterile Neutrinos as a Dynamical Cosmological Fluid</a></li></ul>
+    </div>
+    <div class="student">
+      <div class="hd"><div class="nm">Abhishek Sharma</div><span class="badge">M.Sc. · IIT Bhubaneswar</span></div>
+      <ul><li>Three-Flavor Neutrino Mixing by Perturbation Approach <span class="wt">Course Internship</span></li></ul>
+    </div>
   </section>
 
   <footer>
-    Prof. Bipin Singh Koranga · Kirori Mal College, University of Delhi · bskoranga@kmc.du.ac.in
+    KMC Neutrino Physics Group · Department of Physics<br>
+    Kirori Mal College, University of Delhi · bskoranga@kmc.du.ac.in
   </footer>
 
 </div>
